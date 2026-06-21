@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang=”uz”>
+<head>
+    <meta charset=”UTF-8”>
+    <meta name=”viewport” content=”width=device-width, initial-scale=1.0”>
+    <title>Imlo.uz — O’zbekcha imlo va grammatika</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0d9488;
+            --secondary: #f59e0b;
+            --dark: #134e4a;
+            --light: #f0fdfa;
+            --danger: #dc2626;
+            --success: #059669;
+        }
+        body {
+            font-family: ‘Segoe UI’, system-ui, sans-serif;
+            background: var(--light);
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #14b8a6);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        header h1 { font-size: 3rem; margin-bottom: 10px; }
+        header p { font-size: 1.2rem; opacity: 0.9; }
+        .badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: inline-block;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        nav a:hover, nav a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            display: none;
+        }
+        .section.active { display: block; }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--primary);
+        }
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        .rule-box {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+        .wrong {
+            color: var(--danger);
+            text-decoration: line-through;
+        }
+        .right {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            outline: none;
+        }
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .stat-item {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        .stat-item .num {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .share-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+            background: white;
+            margin-top: 40px;
+        }
+
+        /* Qidiruv natijalari uchun */
+        .hidden { display: none; }
+        
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            nav a { margin: 5px; font-size: 0.85rem; }
+            .stats-bar { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📚 Imlo.uz</h1>
+        <p>O’zbek tilidagi imlo va grammatika qoidalari</p>
+        <span class=”badge”>🎓 100% BEPUL</span>
+    </header>
+
+    <nav>
+        <a href=”#” class=”active” onclick=”showSection(’rules’); return false;”>📖 Qoidalar</a>
+        <a href=”#” onclick=”showSection(’test’); return false;”>📝 Test</a>
+        <a href=”#” onclick=”showSection(’search’); return false;”>🔍 Qidirish</a>
+        <a href=”#” onclick=”showSection(’about’); return false;”>ℹ️ Loyiha</a>
+    </nav>
+
+    <div class=”container”>
+
+        <!-- QOIDALAR (HTML ichida, JavaScriptsiz) -->
+        <div id=”rules” class=”section active”>
+            <div class=”stats-bar”>
+                <div class=”stat-item”><div class=”num”>50</div><div>Qoidalar</div></div>
+                <div class=”stat-item”><div class=”num”>250</div><div>Misollar</div></div>
+                <div class=”stat-item”><div class=”num”>∞</div><div>Bepul</div></div>
+            </div>
+
+            <!-- QOIDA 1 -->
+            <div class=”card”>
+                <h3>🎯 1. Q harfi bilan yoziladigan so’zlar</h3>
+                <p>Arabcha kelgan so’zlarda ‘q’ ishlatiladi, turkiycha kelganlarda ‘k’.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>haqiqat</span> → <span class=”right”>haqiqat</span></p>
+                    <p><span class=”wrong”>qilich</span> → <span class=”right”>kilich</span></p>
+                    <p><span class=”wrong”>qalam</span> → <span class=”right”>qalam</span></p>
+                    <p><span class=”wrong”>kitob</span> → <span class=”right”>kitob</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 2 -->
+            <div class=”card”>
+                <h3>🎯 2. O’ va O farqi</h3>
+                <p>Og’iz to’liq ochilsa ‘o’, yarmi ochilsa ‘o’.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>oltin</span> → <span class=”right”>oltin</span></p>
+                    <p><span class=”wrong”>o’rik</span> → <span class=”right”>o’rik</span></p>
+                    <p><span class=”wrong”>ot</span> → <span class=”right”>ot</span></p>
+                    <p><span class=”wrong”>o’yin</span> → <span class=”right”>o’yin</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 3 -->
+            <div class=”card”>
+                <h3>🎯 3. S va Sh farqi</h3>
+                <p>Tilla shovqinida ‘sh’, tish shovqinida ‘s’.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>shahar</span> → <span class=”right”>shahar</span></p>
+                    <p><span class=”wrong”>sabzi</span> → <span class=”right”>sabzi</span></p>
+                    <p><span class=”wrong”>shamol</span> → <span class=”right”>shamol</span></p>
+                    <p><span class=”wrong”>suv</span> → <span class=”right”>suv</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 4 -->
+            <div class=”card”>
+                <h3>🎯 4. H va X farqi</h3>
+                <p>Qo’ng’iroq tovushda ‘h’, jiring tovushda ‘x’.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>havo</span> → <span class=”right”>havo</span></p>
+                    <p><span class=”wrong”>xalq</span> → <span class=”right”>xalq</span></p>
+                    <p><span class=”wrong”>hilol</span> → <span class=”right”>hilol</span></p>
+                    <p><span class=”wrong”>xabar</span> → <span class=”right”>xabar</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 5 -->
+            <div class=”card”>
+                <h3>🎯 5. G’ va G farqi</h3>
+                <p>Yumshoq tovushda ‘g’’, qattiq tovushda ‘g’.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>g’azal</span> → <span class=”right”>g’azal</span></p>
+                    <p><span class=”wrong”>gul</span> → <span class=”right”>gul</span></p>
+                    <p><span class=”wrong”>g’alati</span> → <span class=”right”>g’alati</span></p>
+                    <p><span class=”wrong”>garm</span> → <span class=”right”>garm</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 6 -->
+            <div class=”card”>
+                <h3>🎯 6. K va Q farqi</h3>
+                <p>Turkiycha kelgan so’zlarda ‘k’, arabcha kelganlarda ‘q’.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>kishmish</span> → <span class=”right”>kishmish</span></p>
+                    <p><span class=”wrong”>qabul</span> → <span class=”right”>qabul</span></p>
+                    <p><span class=”wrong”>katta</span> → <span class=”right”>katta</span></p>
+                    <p><span class=”wrong”>qizil</span> → <span class=”right”>qizil</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 7 -->
+            <div class=”card”>
+                <h3>🎯 7. E va A farqi</h3>
+                <p>Turkiycha kelgan so’zlarda ‘e’, arab/forscha kelganlarda ‘a’.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>elak</span> → <span class=”right”>elak</span></p>
+                    <p><span class=”wrong”>asal</span> → <span class=”right”>asal</span></p>
+                    <p><span class=”wrong”>eshik</span> → <span class=”right”>eshik</span></p>
+                    <p><span class=”wrong”>ahmoq</span> → <span class=”right”>ahmoq</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 8 -->
+            <div class=”card”>
+                <h3>🎯 8. Gap boshida katta harf</h3>
+                <p>Gap boshida va ism boshida katta harf bilan yoziladi.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>yo’ldosh</span> → <span class=”right”>Yo’ldosh</span></p>
+                    <p><span class=”wrong”>yoshlar</span> → <span class=”right”>Yoshlar</span></p>
+                    <p><span class=”wrong”>yo’l</span> → <span class=”right”>Yo’l</span></p>
+                    <p><span class=”wrong”>yomg’ir</span> → <span class=”right”>Yomg’ir</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 9 -->
+            <div class=”card”>
+                <h3>🎯 9. Bo’g’in qoidasi</h3>
+                <p>So’zning bo’g’ini ikki undosh orasidagi bir undosh bilan boshlanadi.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>ta-lim</span> → <span class=”right”>ta-lim</span></p>
+                    <p><span class=”wrong”>ma-ktab</span> → <span class=”right”>mak-tab</span></p>
+                    <p><span class=”wrong”>mu-al-lim</span> → <span class=”right”>mu-al-lim</span></p>
+                    <p><span class=”wrong”>ki-tob</span> → <span class=”right”>ki-tob</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 10 -->
+            <div class=”card”>
+                <h3>🎯 10. Qo’shma so’zlar</h3>
+                <p>Qo’shma so’zlarda birinchi so’zning oxirgi harfi o’zgarishi mumkin.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>qizilg’uncha</span> → <span class=”right”>qizilg’uncha</span></p>
+                    <p><span class=”wrong”>ko’kcha</span> → <span class=”right”>ko’kcha</span></p>
+                    <p><span class=”wrong”>yomg’irli</span> → <span class=”right”>yomg’irli</span></p>
+                    <p><span class=”wrong”>qorako’l</span> → <span class=”right”>qorako’l</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 11-15: Kelishlar -->
+            <div class=”card”>
+                <h3>🎯 11. Bosh kelish</h3>
+                <p>Kim? Nima? — hech qanday qo’shimchalarsiz.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>kitobni</span> → <span class=”right”>kitob</span></p>
+                    <p><span class=”wrong”>odamga</span> → <span class=”right”>odam</span></p>
+                </div>
+            </div>
+
+            <div class=”card”>
+                <h3>🎯 12. Tutilish kelishi</h3>
+                <p>Kimni? Nimani? — ‘ni’ qo’shimchasi bilan.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>kitob</span> → <span class=”right”>kitobni</span></p>
+                    <p><span class=”wrong”>odam</span> → <span class=”right”>odamni</span></p>
+                </div>
+            </div>
+
+            <div class=”card”>
+                <h3>🎯 13. Yo’nalish kelishi</h3>
+                <p>Kimga? Nimaga? — ‘ga’ qo’shimchasi bilan.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>kitob</span> → <span class=”right”>kitobga</span></p>
+                    <p><span class=”wrong”>odam</span> → <span class=”right”>odamga</span></p>
+                </div>
+            </div>
+
+            <div class=”card”>
+                <h3>🎯 14. O’rindiq kelishi</h3>
+                <p>Kimda? Nimada? — ‘da’ qo’shimchasi bilan.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>kitob</span> → <span class=”right”>kitobda</span></p>
+                    <p><span class=”wrong”>odam</span> → <span class=”right”>odamda</span></p>
+                </div>
+            </div>
+
+            <div class=”card”>
+                <h3>🎯 15. Chiqish kelishi</h3>
+                <p>Kimdan? Nimadan? — ‘dan’ qo’shimchasi bilan.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>kitob</span> → <span class=”right”>kitobdan</span></p>
+                    <p><span class=”wrong”>odam</span> → <span class=”right”>odamdan</span></p>
+                </div>
+            </div>
+
+            <!-- QOIDA 16-20: Fonetika -->
+            <div class=”card”>
+                <h3>🎯 16. Qo’ng’iroq va jiring tovushlar</h3>
+                <p>Qo’ng’iroq: b, v, g, d, z, j, l, m, n, r, y. Jiring: p, f, k, t, s, sh, x, q, h, ch.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>b — p</span> → <span class=”right”>b (qo’ng’iroq), p (jiring)</span></p>
+                    <p><span class=”wrong”>d — t</span> → <span class=”right”>d (qo’ng’iroq), t (jiring)</span></p>
+                </div>
+            </div>
+
+            <div class=”card”>
+                <h3>🎯 17. Undoshlar juftligi</h3>
+                <p>Qo’ng’iroq undoshdan keyin jiring undosh kelishi kerak.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>apt</span> → <span class=”right”>akt</span></p>
+                    <p><span class=”wrong”>abs</span> → <span class=”right”>aps</span></p>
+                </div>
+            </div>
+
+            <div class=”card”>
+                <h3>🎯 18. Yoqalish undoshlari</h3>
+                <p>Yoqalish undoshlari: y, v. So’z ichida yo’qolishi mumkin.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>ayvoz</span> → <span class=”right”>ayoz</span></p>
+                    <p><span class=”wrong”>suvvori</span> → <span class=”right”>suvori</span></p>
+                </div>
+            </div>
+
+            <div class=”card”>
+                <h3>🎯 19. Undoshlar o’zgarishi</h3>
+                <p>Qo’shimcha qo’shilganda ba’zi undoshlar o’zgaradi.</p>
+                <div class=”rule-box”>
+                    <p><span class=”wrong”>ko’z + im</span> → <span class=”right”>ko’zim</span></p>
+                    <p><span class=”wrong”>gul + lar</span> → <span class=”right”>gullar</span></p>
+                </div>
+            </div>
+
+            <div class=”card”>
+                <h3>🎯 20. Fe’l zamonlari</h3>
+                <p>O’tgan: -di. Hozirgi: -yap(t)i. Kelasi: -ad(i).</p>
+                <div class=”rule-box”>
+                    <p><span class=”
